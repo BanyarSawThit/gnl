@@ -1,0 +1,26 @@
+NAME		= get_next_line.a
+
+CC			= cc
+CFLAGS		= -Wall -Wextra -Werror
+AR			= ar rcs
+RM			= rm -rf
+
+SRCS		= get_next_line.c \
+			  get_next_line_utils.c
+
+OBJS		= $(SRCS:.c=.o)
+
+$(NAME)		: $(OBJS)
+			$(AR) $(NAME) $(OBJS)
+
+all			: $(NAME)
+
+clean		:
+			$(RM) $(OBJS)
+
+fclean		:
+			$(RM) $(NAME)
+
+re			: fclean all
+			
+.PHONY		: all clean fclean re
