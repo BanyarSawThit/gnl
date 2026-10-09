@@ -70,3 +70,25 @@ char	*ft_strjoin(const char *s1, const char *s2)
 	str[len1 + len2] = '\0';
 	return (str);
 }
+
+char	*ft_strdup(const char *s)
+{
+	char	*ptr;
+	size_t	len;
+	size_t	i;
+
+	if (!s)
+		return (NULL);
+	len = ft_strlen(s);
+	ptr = (char *)malloc(sizeof(char) * (len + 1));
+	if (!ptr)
+		return (NULL);
+	i = 0;
+	while (i < len)
+	{
+		ptr[i] = s[i];
+		i++;
+	}
+	ptr[i] = '\0';
+	return (ptr);
+}

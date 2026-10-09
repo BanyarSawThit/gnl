@@ -9,17 +9,16 @@
 char	*fill_stash(int fd, char *stash)
 {
 	char	*buffer;
+	char	*temp;
 	ssize_t	bytes_read;
 
 	if (fd < 0)
 		return (NULL);
-	if (!stash)
-		stash = "";
 	buffer = (char *)malloc(sizeof(char) * (BUFFER_SIZE + 1));
 	if (!buffer)
 		return (NULL);
 	bytes_read = 1;
-	while (bytes_read > 0 && (!stash || !ft_strchr(stash, '\n')))
+	while (bytes_read > 0 && !ft_strchr(stash, '\n'))
 	{
 		bytes_read = read(fd, buffer, BUFFER_SIZE);
 		if (bytes_read == -1)
@@ -31,12 +30,9 @@ char	*fill_stash(int fd, char *stash)
 		if (bytes_read == 0)
 			break ;
 		buffer[bytes_read] = '\0';
-		stash = ft_strjoin(stash, buffer);
-		if (!stash)
-		{
-			free(buffer);
-			return (NULL);
-		}
+		temp = ft_strjoin(stash, buffer);
+		free(stash);
+		stash = temp;
 	}
 	free(buffer);
 	return (stash);
@@ -44,14 +40,43 @@ char	*fill_stash(int fd, char *stash)
 
 char	*extract_line(char *stash)
 {
+	char	*line;
 	size_t	i;
 	
 	if (!stash)
 		return (NULL);
 	i = 0;
-	while (stash[i] != '\n')
+	while (stash[i] && stash[i] != '\n')
 		i++;
-	return (&(stash[i]));
+	if (stash[i] == '\n')
+		i++;
+	line = (char *)malloc(sizeof(char) * (i + 1));
+	if (!line)
+		return (NULL);
+	i = 0;
+	while (stash[i] && stash[i] != '\n')
+	{
+		line[i] = stash[i];
+		i++;
+	}
+	if (stas[i] == '\n')
+	{
+		line[i] = stash[i];
+		i++;
+	}
+	line[i] = '\0';
+	return (line);
+}
+
+char	*trim_stash(char *stash)
+{
+	size_t	i;
+
+	i = 0;
+	while (*stash != '\n')
+		stash++;
+	stash++;
+	return (stash);
 }
 
 char	*get_next_line(int fd)
@@ -61,15 +86,15 @@ char	*get_next_line(int fd)
 
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
+	if (!stash)
+		stash = ft_strdup("");
 	stash = fill_stash(fd, stash);
 	if (!stash)
 		return (NULL);
-	printf("tp in gnl:\n%s\n", stash);
+	printf("gnl stash: %s\n", stash);
 	line = extract_line(stash);
-	// stash = trim_line(stash);
-	// return (line);
-
-	return (stash);
+	stash = trim_stash(stash);
+	return (line);
 }
 
 int	main(void)
@@ -77,6 +102,7 @@ int	main(void)
 	int		fd;
 	char	*stash;
 	char	*line;
+	char	*line1;
 
 	stash = NULL;
 	fd = open("test.txt", O_RDONLY);
@@ -89,7 +115,14 @@ int	main(void)
 	line = extract_line(stash);
 	printf("%s\n", stash);
 	printf("line:\n%s\n", line);
-	
+	stash = trim_stash(stash);
+	printf("After trim:\n%s\n", stash);
+	free(line);
+
+	// line1 = get_next_line(fd);
+	// printf("line1%s\n", line1);
+
+	close(fd);
 	return (0);
 }
 // int	main(void)
