@@ -5,8 +5,8 @@
 int	main(void)
 {
 	int		fd;
-	ssize_t	bytes_read;
 	char	buffer[BUFFER_SIZE + 1];
+	ssize_t	bytes_read;
 
 	fd = open("test.txt", O_RDONLY);
 	if (fd == -1)

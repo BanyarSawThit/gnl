@@ -24,17 +24,14 @@ static char *join_free(char *stash, char *buffer)
 char	*fill_stash(int fd, char *stash)
 {
 	char	*buffer;
-	char	*temp;
 	ssize_t	bytes_read;
 
-	if (fd < 0 || !stash)
-		return (NULL);
-	if (ft_strchr(stash, '\n'))
-		return (stash);
 	buffer = (char *)malloc(sizeof(char) * (BUFFER_SIZE + 1));
 	if (!buffer)
+	{
+		free(stash);
 		return (NULL);
-	buffer[0] = '\0';
+	}
 	bytes_read = 1;
 	while (bytes_read > 0 && !ft_strchr(buffer, '\n'))
 	{
@@ -46,9 +43,7 @@ char	*fill_stash(int fd, char *stash)
 			return (NULL);
 		}
 		buffer[bytes_read] = '\0';
-		temp = ft_strjoin(stash, buffer);
-		free(stash);
-		stash = temp;
+		stash = join_free(stash, buffer);
 	}
 	free(buffer);
 	return (stash);

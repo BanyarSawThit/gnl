@@ -59,7 +59,7 @@ char	*extract_line(char *stash)
 		line[i] = stash[i];
 		i++;
 	}
-	if (stas[i] == '\n')
+	if (stash[i] == '\n')
 	{
 		line[i] = stash[i];
 		i++;

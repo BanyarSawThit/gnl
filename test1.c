@@ -7,8 +7,7 @@ char	*strjoin(char *old_txt, char *buffer, ssize_t bytes_read)
 	size_t	old_len;
 	size_t	i;
 
-	old_len = 0;
-	if (old_len)
+	if (old_txt)
 		old_len = ft_strlen(old_txt);
 	printf("old_len %zu\n", old_len);
 	new_txt = (char *)malloc(sizeof(char) * (old_len + bytes_read + 1));
