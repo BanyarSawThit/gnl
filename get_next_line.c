@@ -12,6 +12,15 @@
 
 #include "get_next_line.h"
 
+static char *join_free(char *stash, char *buffer)
+{
+	char	*temp;
+
+	temp = ft_strjoin(stash, buffer);
+	free(stash);
+	return (temp);
+}
+
 char	*fill_stash(int fd, char *stash)
 {
 	char	*buffer;

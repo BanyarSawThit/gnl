@@ -8,7 +8,7 @@ int	main(void)
 	int		fd;
 	char	*line;
 
-	fd = open("big_no_nl.txt", O_RDONLY);
+	fd = open("test.txt", O_RDONLY);
 	if (fd < 0)
 	{
 		printf("Failed opening file.");
