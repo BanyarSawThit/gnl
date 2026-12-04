@@ -12,7 +12,7 @@
 
 #include "get_next_line.h"
 
-static char *join_free(char *stash, char *buffer)
+static char	*join_free(char *stash, char *buffer)
 {
 	char	*temp;
 
