@@ -15,7 +15,7 @@
 Compilation (the default `BUFFER_SIZE` is 42; change with `-D BUFFER_SIZE=#`):
 
 ```sh
-cc -Wall -Wextra -Werror -D BUFFER_SIZE=42 get_next_line.a your_file.c -o your_program
+cc -Wall -Wextra -Werror -D BUFFER_SIZE=42 get_next_line.c your_file.c -o your_program
 ```
 
 ## Resources

@@ -1,0 +1,21 @@
+#include "get_next_line.h"
+#include <fcntl.h>
+#include <stdio.h>
+
+int	main(void)
+{
+	int		fd;
+	char	buffer[BUFFER_SIZE + 1];
+	ssize_t	bytes_read;
+
+	fd = open("test.txt", O_RDONLY);
+	bytes_read = read(fd, buffer, BUFFER_SIZE);
+	while (bytes_read > 0)
+	{
+		buffer[bytes_read] = '\0';
+		printf("%s", buffer);
+		bytes_read = read(fd, buffer, BUFFER_SIZE);
+	}
+	close(fd);
+	return (0);
+}
