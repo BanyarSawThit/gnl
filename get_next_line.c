@@ -28,20 +28,13 @@ char	*fill_stash(int fd, char *stash)
 
 	buffer = (char *)malloc(sizeof(char) * (BUFFER_SIZE + 1));
 	if (!buffer)
-	{
-		free(stash);
-		return (NULL);
-	}
+		return (free(stash), NULL);
 	bytes_read = 1;
 	while (bytes_read > 0 && stash && !ft_strchr(stash, '\n'))
 	{
 		bytes_read = read(fd, buffer, BUFFER_SIZE);
 		if (bytes_read < 0)
-		{
-			free(buffer);
-			free(stash);
-			return (NULL);
-		}
+			return (free(buffer), free(stash), NULL);
 		buffer[bytes_read] = '\0';
 		stash = join_free(stash, buffer);
 	}
