@@ -20,3 +20,10 @@ int main(void)
 	close(fd);
 	return (0);
 }
+/*
+ccw test0.c && ./a.out
+bytes_read: 17
+hello
+world
+12345%
+*/
